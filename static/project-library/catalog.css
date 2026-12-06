@@ -85,7 +85,7 @@ nav a:hover, .footer-row a:hover { color: var(--dark); text-decoration: underlin
   background-image: radial-gradient(circle at 94% 0%, #2a4737, transparent 55%);
   color: #f7f9f2;
 }
-.hero h1 { font-size: clamp(2.6rem, 5.4vw, 5rem); line-height: 1.12; font-weight: 800; letter-spacing: -.065em; }
+.hero h1 { font-size: clamp(2.15rem, 5vw, 4.6rem); line-height: 1.12; font-weight: 800; letter-spacing: -.065em; }
 .hero h1 span { margin-inline-start: .07em; color: var(--lime); }
 .hero-copy p { max-width: 23rem; margin-block: 1.25rem 1.55rem; color: #d0dbd3; line-height: 1.75; }
 .hero-figure { padding: .75rem; border: 1px solid #50645a; border-radius: .85rem; background: #2b4036; }
@@ -162,7 +162,7 @@ nav a:hover, .footer-row a:hover { color: var(--dark); text-decoration: underlin
   .header-row { min-height: 4rem; }
   .github-nav { display: none; }
   .hero { grid-template-columns: 1fr; gap: 1.35rem; margin-block: 1.1rem 2.2rem; padding: 1.35rem; }
-  .hero h1 { font-size: clamp(2.4rem, 10vw, 3.25rem); }
+  .hero h1 { font-size: clamp(2rem, 9.6vw, 3.25rem); }
   .hero-copy p { margin-block: .8rem 1rem; }
   .hero-figure img { height: clamp(9rem, 44vw, 15rem); }
   .grid { grid-template-columns: 1fr; }

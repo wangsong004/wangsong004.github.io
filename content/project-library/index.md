@@ -1,5 +1,5 @@
 ---
-title: 几何与制造项目库
+title: Voxeldance隐式建模项目库
 description: Song Wang 的几何处理与数字制造项目。浏览项目简介、软件截图与项目文件。
 type: project-library
 summary: 浏览项目简介、软件截图与公开资料。
