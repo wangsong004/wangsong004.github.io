@@ -6,8 +6,8 @@
   <meta name="description" content="{{ .Description }}">
   <meta name="theme-color" content="#f4f5ef">
   <link rel="canonical" href="{{ .Permalink }}">
-  <link rel="stylesheet" href="{{ "project-library/catalog.css" | relURL }}">
-  <script src="{{ "project-library/catalog.js" | relURL }}" defer></script>
+  <link rel="stylesheet" href="{{ "project-library/catalog.css" | relURL }}?v=2">
+  <script type="module" src="{{ "project-library/catalog.js" | relURL }}?v=2"></script>
   <title>{{ .Title }} · {{ site.Title }}</title>
 </head>
 <body>
@@ -32,7 +32,7 @@
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
         <h1 id="page-title">Voxeldance<br>隐式建模项目库<span aria-hidden="true">.</span></h1>
-        <p>浏览几何处理与数字制造项目，查看软件截图并下载项目文件。</p>
+        <p>浏览社区分享的建模项目，按关键词或作者搜索，查看截图并下载项目文件。</p>
         <a class="button button-primary" href="#catalog">浏览项目</a>
       </div>
       {{ range where $entries "page" .Params.featured }}
@@ -53,23 +53,23 @@
     </section>
 
     <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <nav class="catalog-nav" aria-label="项目库浏览方式" hidden>
+        <a href="#catalog" data-browse="projects">全部项目</a>
+        <a href="?view=authors#catalog" data-browse="authors">项目作者</a>
+      </nav>
       <div class="catalog-header">
-        <h2 id="catalog-title">项目索引</h2>
+        <div>
+          <h2 id="catalog-title">项目索引</h2>
+          <a class="profile-link" hidden>查看 GitHub 资料</a>
+        </div>
         <form class="search" role="search" hidden>
           <label class="visually-hidden" for="project-search">搜索项目</label>
-          <input type="search" id="project-search" name="q" placeholder="搜索名称、简介或标签" autocomplete="off" aria-controls="project-results">
+          <input type="search" id="project-search" name="q" placeholder="搜索项目、关键词或作者" autocomplete="off" aria-controls="project-results">
         </form>
       </div>
       <div class="filter-row">
         <div class="filters" role="group" aria-label="项目分类" hidden>
           <button type="button" data-category="" aria-pressed="true" aria-controls="project-results">全部</button>
-          {{ $categories := slice }}
-          {{ range $entries }}
-            {{ $categories = $categories | append .category }}
-          {{ end }}
-          {{ range $categories | uniq }}
-            <button type="button" data-category="{{ . }}" aria-pressed="false" aria-controls="project-results">{{ . }}</button>
-          {{ end }}
         </div>
         <p class="result-count" role="status">{{ len $entries }} 个项目</p>
       </div>
@@ -79,7 +79,7 @@
           {{ $entry := . }}
           {{ with site.GetPage .page }}
             {{ $project := . }}
-            <article class="card" data-category="{{ $entry.category }}" data-keywords="{{ $entry.title }} {{ $entry.description }} {{ $entry.category }} {{ delimit $entry.tags " " }} {{ with $entry.keywords }}{{ delimit . " " }} {{ end }}{{ .Title }} {{ .Summary | plainify }}">
+            <article class="card" data-category="{{ $entry.category }}" data-author="{{ $entry.author }}" data-issue="{{ $entry.issue }}" data-keywords="{{ $entry.title }} {{ $entry.description }} {{ $entry.category }} {{ delimit $entry.tags " " }} {{ with $entry.keywords }}{{ delimit . " " }} {{ end }}{{ .Title }} {{ .Summary | plainify }}">
               {{ with .Resources.GetMatch "featured*" }}
                 {{ $cover := .Fit "740x430 webp" }}
                 <a class="card-media" href="{{ .RelPermalink }}" aria-label="打开{{ $entry.title }}的原始截图">
@@ -87,7 +87,10 @@
                 </a>
               {{ end }}
               <div class="card-body">
-                <p class="category">{{ $entry.category }}</p>
+                <div class="project-meta">
+                  <p class="category">{{ $entry.category }}</p>
+                  {{ with $entry.author }}<a class="author-link" href="?author={{ . | urlquery }}#catalog">@{{ . }}</a>{{ end }}
+                </div>
                 <h3><a href="{{ .RelPermalink }}">{{ $entry.title }}</a></h3>
                 <p class="description">{{ $entry.description }}</p>
                 <ul class="tags" aria-label="项目标签">
@@ -108,6 +111,9 @@
                       {{ end }}
                     {{ end }}
                   {{ end }}
+                  {{ with $entry.issue }}
+                    <a class="like-link" href="https://github.com/wangsong004/wangsong004.github.io/issues/{{ . }}" target="_blank" rel="noopener" title="在 GitHub 点赞" aria-label="在 GitHub 点赞 {{ $entry.title }}">👍 <span>点赞</span></a>
+                  {{ end }}
                 </div>
               </div>
             </article>
@@ -116,6 +122,28 @@
           {{ end }}
         {{ end }}
       </div>
+      <div class="author-grid" id="author-results" hidden></div>
+      <template id="submitted-card">
+        <article class="card">
+          <a class="card-media"><img alt="" loading="lazy" decoding="async"></a>
+          <div class="card-body">
+            <div class="project-meta">
+              <p class="category"></p>
+              <a class="author-link"></a>
+            </div>
+            <h3><a></a></h3>
+            <p class="description"></p>
+            <ul class="tags" aria-label="项目标签"></ul>
+            <div class="card-links">
+              <a class="details-link">查看投稿</a>
+              <a class="attachment-link" hidden>项目文件</a>
+              <a class="like-link" target="_blank" rel="noopener" title="在 GitHub 点赞">👍 <span>点赞</span></a>
+            </div>
+          </div>
+        </article>
+      </template>
+      <p class="community-status" role="status" hidden></p>
+      <button class="button button-outline" type="button" data-retry hidden>重新加载投稿</button>
       <div class="empty" hidden>
         <p>没有找到符合条件的项目。</p>
         <button class="button button-outline" type="button" data-reset>清除筛选</button>

@@ -15,8 +15,8 @@ The site presents Song Wang's work in geometry processing, additive manufacturin
 ## 项目库与投稿
 
 - 项目库位于 `/project-library/`。在 `content/project-library/index.md` 的 `params.entries` 中编辑项目简介、分类、标签和下载入口。
-- 审核 `.github/ISSUE_TEMPLATE/project-submission.yml` 收到的投稿后，在 `content/project/` 下为新项目添加页面和 `featured` 封面图，再把页面路径加入索引。可选的 `file` 字段接受项目页面附件的文件名、站内公开文件的路径或公开的 HTTPS 下载链接。
-- 审核通过的项目随下一次 GitHub Pages 部署公开展示。
+- 访客使用 GitHub 账号提交项目简介、关键词、截图和下载文件。确认投稿后，给对应的 Issue 加上 `project-published` 标签。项目库会读取这个标签下的公开投稿，作者由 GitHub 账号识别。移除标签即可从社区项目索引移除该投稿。
+- 项目库显示各投稿在 GitHub 上收到的 👍。访客通过项目卡片的点赞链接打开对应 Issue。已有的 Hugo 项目可以在 `params.entries` 中设置 `author` 和 `issue`，关联同一作者和点赞记录。
 
 ## Local Build
 
