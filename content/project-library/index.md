@@ -10,8 +10,7 @@ params:
       title: 犹他大学茶壶
       description: 将犹他茶壶的三角网格转换为四边形网格，再重建为 B-rep（边界表示）模型。
       category: 几何处理
-      tags: [Utah Teapot, 三角网格, 四边形网格, B-rep]
-      keywords: [Brep, Triangle Mesh, Quad Mesh, Boundary Representation]
+      tags: [三角网格转四边形网格, 四边形网格转BREP, 四边形网格, BREP]
       image_alt: 犹他茶壶 B-rep 模型的渲染截图，显示壶身、壶盖、壶把和壶嘴的曲面边界
       file: 茶壶.vgf
       file_label: 下载 VGF 文件

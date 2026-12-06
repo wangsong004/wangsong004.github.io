@@ -3,9 +3,10 @@ title: 犹他大学茶壶
 summary: 犹他茶壶（Utah Teapot）的三角网格、四边形网格与 B-rep 转换。
 date: 2026-12-06
 tags:
-  - GP
-  - Mesh Conversion
-  - B-rep
+  - 三角网格转四边形网格
+  - 四边形网格转BREP
+  - 四边形网格
+  - BREP
 image:
   alt_text: 犹他茶壶 B-rep 模型渲染，显示壶身、壶盖、壶把和壶嘴的曲面边界。
   caption: 犹他茶壶的 B-rep 模型
