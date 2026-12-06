@@ -1,4 +1,4 @@
-import { issueLink, readPublishedProjects } from './community.js';
+import { issueLink, readIssueLikes, readProjectSnapshot, readPublishedProjects } from './community.js?v=3';
 
 const form = document.querySelector('.search');
 const search = document.querySelector('#project-search');
@@ -7,11 +7,14 @@ const count = document.querySelector('.result-count');
 const empty = document.querySelector('.empty');
 const cardGrid = document.querySelector('#project-results');
 const authorGrid = document.querySelector('#author-results');
+const pagination = document.querySelector('.catalog-pagination');
 const status = document.querySelector('.community-status');
 const retry = document.querySelector('[data-retry]');
 const template = document.querySelector('#submitted-card');
 const bundledCards = [...cardGrid.querySelectorAll('.card')];
 const normalize = (value) => value.normalize('NFKC').toLowerCase().trim();
+const projectsPerPage = 24;
+const openedLikeLinks = new WeakSet();
 
 const initialUrl = new URL(window.location.href);
 const author = initialUrl.searchParams.get('author') || '';
@@ -19,9 +22,9 @@ const authorKey = normalize(author);
 const authorsView = !authorKey && initialUrl.searchParams.get('view') === 'authors';
 let category = authorsView ? '' : initialUrl.searchParams.get('category') || '';
 let loading = false;
-let lastChecked = 0;
 let feedChecked = false;
-let returningFromLike = false;
+let likeCard = null;
+let displayLimit = projectsPerPage;
 let communityCards = [];
 search.value = initialUrl.searchParams.get('q') || '';
 
@@ -136,17 +139,18 @@ function renderCategoryButtons() {
 function render() {
   const terms = normalize(search.value).split(/\s+/u).filter(Boolean);
   const cards = [...bundledCards, ...communityCards];
-  let shown = 0;
+  let results = 0;
 
   if (authorsView) {
-    shown = authorDirectory(cards, terms);
+    results = authorDirectory(cards, terms);
   } else {
     for (const card of cards) {
       const matchesAuthor = !authorKey || normalize(card.dataset.author) === authorKey;
       const matchesCategory = !category || card.dataset.category === category;
       const keywords = normalize(`${card.dataset.keywords} @${card.dataset.author}`);
-      card.hidden = !(matchesAuthor && matchesCategory && terms.every((term) => keywords.includes(term)));
-      if (!card.hidden) shown += 1;
+      const matches = matchesAuthor && matchesCategory && terms.every((term) => keywords.includes(term));
+      if (matches) results += 1;
+      card.hidden = !matches || results > displayLimit;
     }
 
     for (const button of filters.querySelectorAll('button')) {
@@ -154,8 +158,11 @@ function render() {
     }
   }
 
-  count.textContent = `${shown} ${authorsView ? '位作者' : '个项目'}`;
-  empty.hidden = shown > 0 || loading || !feedChecked;
+  pagination.hidden = authorsView || results <= displayLimit;
+  count.textContent = pagination.hidden
+    ? `${results} ${authorsView ? '位作者' : '个项目'}`
+    : `共 ${results} 个项目，已显示 ${displayLimit} 个`;
+  empty.hidden = results > 0 || loading || !feedChecked;
   empty.querySelector('p').textContent = authorsView ? '没有找到符合条件的作者。' : '没有找到符合条件的项目。';
   empty.querySelector('button').hidden = !search.value && !category;
 
@@ -167,10 +174,21 @@ function render() {
   if (url.href !== window.location.href) window.history.replaceState(null, '', url);
 }
 
+async function refreshLikes() {
+  try {
+    const projects = await readPublishedProjects();
+    for (const card of [...bundledCards, ...communityCards]) {
+      const likes = projects.get(Number(card.dataset.issue))?.likes;
+      if (likes != null && !openedLikeLinks.has(card)) setLikeCount(card, likes);
+    }
+  } catch {
+    // The published list and its last known counts are already visible.
+  }
+}
+
 async function refreshCommunity() {
   if (loading) return;
   loading = true;
-  lastChecked = Date.now();
   retry.hidden = true;
   if (!feedChecked) {
     status.textContent = '正在加载社区投稿…';
@@ -178,7 +196,8 @@ async function refreshCommunity() {
   }
 
   try {
-    const projects = await readPublishedProjects();
+    const snapshot = await readProjectSnapshot().catch(() => null);
+    const projects = snapshot || await readPublishedProjects();
     for (const card of bundledCards) {
       const number = Number(card.dataset.issue);
       setLikeCount(card, projects.get(number)?.likes ?? null);
@@ -191,8 +210,9 @@ async function refreshCommunity() {
     renderCategoryButtons();
     feedChecked = true;
     status.hidden = true;
+    if (snapshot) void refreshLikes();
   } catch {
-    status.textContent = '暂时无法获取 GitHub 上的最新投稿和点赞数。';
+    status.textContent = '暂时无法加载社区投稿，可继续浏览已显示的项目。';
     status.hidden = false;
     retry.hidden = false;
   } finally {
@@ -223,27 +243,44 @@ if (authorKey) {
 }
 
 form.addEventListener('submit', (event) => event.preventDefault());
-search.addEventListener('input', render);
+search.addEventListener('input', () => {
+  displayLimit = projectsPerPage;
+  render();
+});
 filters.addEventListener('click', (event) => {
   const button = event.target.closest('button[data-category]');
   if (!button) return;
   category = button.dataset.category;
+  displayLimit = projectsPerPage;
   render();
 });
 document.querySelector('[data-reset]').addEventListener('click', () => {
   search.value = '';
   category = '';
+  displayLimit = projectsPerPage;
   render();
   search.focus();
 });
+pagination.querySelector('button').addEventListener('click', () => {
+  displayLimit += projectsPerPage;
+  render();
+});
 retry.addEventListener('click', refreshCommunity);
 cardGrid.addEventListener('click', (event) => {
-  if (event.target.closest('.like-link')) returningFromLike = true;
+  const link = event.target.closest('.like-link');
+  if (!link) return;
+  likeCard = link.closest('.card');
+  openedLikeLinks.add(likeCard);
 });
-window.addEventListener('focus', () => {
-  if (returningFromLike || Date.now() - lastChecked > 15000) {
-    returningFromLike = false;
-    refreshCommunity();
+window.addEventListener('focus', async () => {
+  const card = likeCard;
+  if (!card) return;
+  likeCard = null;
+  try {
+    const likes = await readIssueLikes(Number(card.dataset.issue));
+    if (likes != null) setLikeCount(card, likes);
+  } catch {
+    // Keep the previous count when GitHub is unavailable.
   }
 });
 

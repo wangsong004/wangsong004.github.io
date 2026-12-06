@@ -7,12 +7,15 @@ on:
   # Trigger the workflow every time you push to the `main` branch
   push:
     branches: ["main"]
+  issues:
+    types: [labeled, unlabeled, edited, deleted, transferred]
   # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
 
 # Provide permission to clone the repo and deploy it to GitHub Pages
 permissions:
   contents: read
+  issues: read
   pages: write
   id-token: write
 
@@ -23,7 +26,11 @@ concurrency:
 jobs:
   # Build website
   build:
-    if: github.repository_owner != 'HugoBlox'
+    if: >-
+      github.repository_owner != 'HugoBlox' &&
+      (github.event_name != 'issues' || github.event.label.name == 'project-published' ||
+      (github.event.action != 'labeled' && github.event.action != 'unlabeled' &&
+      contains(github.event.issue.labels.*.name, 'project-published')))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -45,6 +52,10 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+      - name: Export approved projects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/export-project-library.mjs
       - name: Build with Hugo
         env:
           HUGO_ENVIRONMENT: production

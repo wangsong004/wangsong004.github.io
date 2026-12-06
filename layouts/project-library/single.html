@@ -6,8 +6,8 @@
   <meta name="description" content="{{ .Description }}">
   <meta name="theme-color" content="#f4f5ef">
   <link rel="canonical" href="{{ .Permalink }}">
-  <link rel="stylesheet" href="{{ "project-library/catalog.css" | relURL }}?v=2">
-  <script type="module" src="{{ "project-library/catalog.js" | relURL }}?v=2"></script>
+  <link rel="stylesheet" href="{{ "project-library/catalog.css" | relURL }}?v=3">
+  <script type="module" src="{{ "project-library/catalog.js" | relURL }}?v=3"></script>
   <title>{{ .Title }} · {{ site.Title }}</title>
 </head>
 <body>
@@ -83,7 +83,7 @@
               {{ with .Resources.GetMatch "featured*" }}
                 {{ $cover := .Fit "740x430 webp" }}
                 <a class="card-media" href="{{ .RelPermalink }}" aria-label="打开{{ $entry.title }}的原始截图">
-                  <img src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" alt="{{ $entry.image_alt }}">
+                  <img src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" alt="{{ $entry.image_alt }}" loading="lazy" decoding="async">
                 </a>
               {{ end }}
               <div class="card-body">
@@ -121,6 +121,9 @@
             {{ errorf "Project library: project page %s does not exist" $entry.page }}
           {{ end }}
         {{ end }}
+      </div>
+      <div class="catalog-pagination" hidden>
+        <button class="button button-outline" type="button" aria-controls="project-results">加载更多项目</button>
       </div>
       <div class="author-grid" id="author-results" hidden></div>
       <template id="submitted-card">

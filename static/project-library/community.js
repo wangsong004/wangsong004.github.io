@@ -59,7 +59,7 @@ export function readProject(issue) {
   };
 }
 
-export async function readPublishedProjects() {
+export async function readPublishedProjects({ token, fresh = false } = {}) {
   const url = new URL(`https://api.github.com/repos/${repository}/issues`);
   const pageSize = 100;
   url.search = new URLSearchParams({
@@ -70,7 +70,11 @@ export async function readPublishedProjects() {
   let page = 1;
   while (true) {
     url.searchParams.set('page', String(page));
-    const response = await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(12000) });
+    const response = await fetch(url, {
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      cache: fresh ? 'no-cache' : 'default',
+      signal: AbortSignal.timeout(12000),
+    });
     if (!response.ok) throw new Error(`GitHub responded with ${response.status}`);
 
     const batch = await response.json();
@@ -81,4 +85,21 @@ export async function readPublishedProjects() {
     if (batch.length < pageSize) return projects;
     page += 1;
   }
+}
+
+export async function readProjectSnapshot() {
+  const url = new URL('./community-feed.json', import.meta.url);
+  const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
+  if (!response.ok) throw new Error(`Project index responded with ${response.status}`);
+  const projects = await response.json();
+  return new Map(projects.map((project) => [project.number, project]));
+}
+
+export async function readIssueLikes(number) {
+  const response = await fetch(`https://api.github.com/repos/${repository}/issues/${number}`, {
+    cache: 'no-cache',
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!response.ok) throw new Error(`GitHub responded with ${response.status}`);
+  return readProject(await response.json())?.likes ?? null;
 }

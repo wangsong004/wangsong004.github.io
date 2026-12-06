@@ -157,6 +157,7 @@ nav a:hover, .footer-row a:hover { color: var(--dark); text-decoration: underlin
 .author-card:hover { border-color: #91a68e; }
 .author-card span, .community-status { color: var(--muted); font-size: .9rem; }
 .community-status { margin-block: .8rem; }
+.catalog-pagination { display: flex; justify-content: center; margin-top: 1.25rem; }
 .empty { padding: 2rem 1rem; border: 1px dashed #bdc9ba; border-radius: .85rem; text-align: center; }
 .empty p { margin-bottom: .8rem; color: var(--muted); }
 
