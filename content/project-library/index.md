@@ -7,7 +7,7 @@ params:
   featured: /project/utah-teapot
   entries:
     - page: /project/art-bench
-      title: 艺术长椅
+      title: 艺术椅子
       description: 以连续曲面的座椅为造型基础，通过笛卡尔场映射与切片呈现片层结构，保留椅背、座面与底部的流线轮廓。
       category: 隐式建模
       author: wangsong004
