@@ -6,6 +6,16 @@ summary: 浏览项目简介、软件截图与公开资料。
 params:
   featured: /project/utah-teapot
   entries:
+    - page: /project/art-bench
+      title: 艺术长椅
+      description: 以连续曲面的座椅为造型基础，通过笛卡尔场映射与切片呈现片层结构，保留椅背、座面与底部的流线轮廓。
+      category: 隐式建模
+      author: wangsong004
+      issue: 4
+      tags: [笛卡尔场映射, 切片]
+      image_alt: 红色艺术座椅由连续排列的片层组成，呈现从椅背到座面的曲线
+      file: https://github.com/wangsong004/wangsong004.github.io/releases/download/art-bench-v1/art-bench.vgf
+      file_label: 下载 VGF 文件
     - page: /project/thinker-slices
       title: 思考者切片
       description: 以《思考者》为造型，展示笛卡尔场映射与切片的建模效果，用连续片层呈现人物的坐姿和轮廓。
