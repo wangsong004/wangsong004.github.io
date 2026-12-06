@@ -12,7 +12,7 @@ params:
       category: 隐式建模
       author: wangsong004
       issue: 5
-      tags: [frep from curve, 从曲面构造frep]
+      tags: [frep from curve, 从曲线构造frep]
       image_alt: 一头低头的线框牛，交织的线条勾勒出牛角、躯干和四肢
       file: https://github.com/wangsong004/wangsong004.github.io/releases/download/wireframe-bull-v1/wireframe-bull.vgf
       file_label: 下载 VGF 文件

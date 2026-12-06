@@ -4,7 +4,7 @@ summary: 用交织的线条勾勒牛角、躯干和四肢，展示 F-rep 隐式�
 date: 2026-12-06
 tags:
   - frep from curve
-  - 从曲面构造frep
+  - 从曲线构造frep
 image:
   alt_text: 一头低头的线框牛，交织的线条勾勒出牛角、躯干和四肢。
   caption: 牛的线框造型展示
