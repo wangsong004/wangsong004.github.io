@@ -12,6 +12,9 @@ main:
   - name: Projects
     url: '#portfolio'
     weight: 30
+  - name: Project Library
+    url: /project-library/
+    weight: 32
   - name: Tools
     url: '#tools'
     weight: 35

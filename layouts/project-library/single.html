@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ .Description }}">
+  <meta name="theme-color" content="#f4f5ef">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="stylesheet" href="{{ "project-library/catalog.css" | relURL }}">
+  <script src="{{ "project-library/catalog.js" | relURL }}" defer></script>
+  <title>{{ .Title }} · {{ site.Title }}</title>
+</head>
+<body>
+  {{ $submit := "https://github.com/wangsong004/wangsong004.github.io/issues/new?template=project-submission.yml" }}
+  {{ $entries := .Params.entries }}
+  <a class="skip" href="#catalog">跳转到项目索引</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="{{ "/" | relURL }}">
+        <span class="monogram" aria-hidden="true">SW</span>
+        <span>Song Wang</span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="{{ "/" | relURL }}">个人主页</a>
+        <a class="github-nav" href="https://github.com/wangsong004">GitHub</a>
+        <a class="button button-outline" href="#submit">投稿</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">几何与制造<br>项目库<span aria-hidden="true">.</span></h1>
+        <p>从三维模型排版到数字牙科。浏览项目简介、软件截图和公开文件。</p>
+        <a class="button button-primary" href="#catalog">浏览项目</a>
+      </div>
+      {{ range where $entries "page" .Params.featured }}
+        {{ $featured := . }}
+        {{ with site.GetPage .page }}
+          {{ $project := . }}
+          {{ with .Resources.GetMatch "featured*" }}
+            <figure class="hero-figure">
+              <a href="{{ $project.RelPermalink }}" aria-label="查看{{ $featured.title }}">
+                {{ $cover := .Fit "960x600 webp" }}
+                <img src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" alt="{{ $featured.image_alt }}" fetchpriority="high">
+              </a>
+              <figcaption><span>项目渲染</span><span>{{ $featured.title }}</span></figcaption>
+            </figure>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-header">
+        <h2 id="catalog-title">项目索引</h2>
+        <form class="search" role="search" hidden>
+          <label class="visually-hidden" for="project-search">搜索项目</label>
+          <input type="search" id="project-search" name="q" placeholder="搜索名称、简介或标签" autocomplete="off" aria-controls="project-results">
+        </form>
+      </div>
+      <div class="filter-row">
+        <div class="filters" role="group" aria-label="项目分类" hidden>
+          <button type="button" data-category="" aria-pressed="true" aria-controls="project-results">全部</button>
+          {{ $categories := slice }}
+          {{ range $entries }}
+            {{ $categories = $categories | append .category }}
+          {{ end }}
+          {{ range $categories | uniq }}
+            <button type="button" data-category="{{ . }}" aria-pressed="false" aria-controls="project-results">{{ . }}</button>
+          {{ end }}
+        </div>
+        <p class="result-count" role="status">{{ len $entries }} 个项目</p>
+      </div>
+
+      <div class="grid" id="project-results">
+        {{ range $entries }}
+          {{ $entry := . }}
+          {{ with site.GetPage .page }}
+            {{ $project := . }}
+            <article class="card" data-category="{{ $entry.category }}" data-keywords="{{ $entry.title }} {{ $entry.description }} {{ $entry.category }} {{ delimit $entry.tags " " }} {{ .Title }} {{ .Summary | plainify }}">
+              {{ with .Resources.GetMatch "featured*" }}
+                {{ $cover := .Fit "740x430 webp" }}
+                <a class="card-media" href="{{ .RelPermalink }}" aria-label="打开{{ $entry.title }}的原始截图">
+                  <img src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" alt="{{ $entry.image_alt }}">
+                </a>
+              {{ end }}
+              <div class="card-body">
+                <p class="category">{{ $entry.category }}</p>
+                <h3><a href="{{ .RelPermalink }}">{{ $entry.title }}</a></h3>
+                <p class="description">{{ $entry.description }}</p>
+                <ul class="tags" aria-label="项目标签">
+                  {{ range $entry.tags }}<li>{{ . }}</li>{{ end }}
+                </ul>
+                <div class="card-links">
+                  <a href="{{ .RelPermalink }}">查看项目</a>
+                  {{ with $entry.file }}
+                    {{ if strings.HasPrefix . "/" }}
+                      <a href="{{ . | relURL }}" download>{{ $entry.file_label }}</a>
+                    {{ else if strings.HasPrefix . "https://" }}
+                      <a href="{{ . }}">{{ $entry.file_label }}</a>
+                    {{ else }}
+                      {{ with $project.Resources.GetMatch . }}
+                        <a href="{{ .RelPermalink }}" download>{{ $entry.file_label }}</a>
+                      {{ else }}
+                        {{ errorf "Project library: %s has no file %s" $entry.page . }}
+                      {{ end }}
+                    {{ end }}
+                  {{ end }}
+                </div>
+              </div>
+            </article>
+          {{ else }}
+            {{ errorf "Project library: project page %s does not exist" $entry.page }}
+          {{ end }}
+        {{ end }}
+      </div>
+      <div class="empty" hidden>
+        <p>没有找到符合条件的项目。</p>
+        <button class="button button-outline" type="button" data-reset>清除筛选</button>
+      </div>
+    </section>
+
+    <section class="submit-panel" id="submit" aria-labelledby="submit-title">
+      <div>
+        <h2 id="submit-title">提交你的项目</h2>
+        <p>使用 GitHub 账号提交项目简介、截图和文件。投稿公开可见，审核通过后会加入索引。</p>
+      </div>
+      <a class="button button-primary" href="{{ $submit }}">前往 GitHub 投稿</a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <a href="{{ "/" | relURL }}">Song Wang</a>
+      <a href="https://github.com/wangsong004/wangsong004.github.io">在 GitHub 查看网站源码</a>
+    </div>
+  </footer>
+</body>
+</html>
