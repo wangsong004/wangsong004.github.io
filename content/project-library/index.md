@@ -6,6 +6,16 @@ summary: 浏览项目简介、软件截图与公开资料。
 params:
   featured: /project/utah-teapot
   entries:
+    - page: /project/thinker-slices
+      title: 思考者切片
+      description: 以《思考者》为造型，展示笛卡尔场映射与切片的建模效果，用连续片层呈现人物的坐姿和轮廓。
+      category: 隐式建模
+      author: wangsong004
+      issue: 3
+      tags: [笛卡尔场映射, 切片]
+      image_alt: 浅色思考者坐像由规则排列的竖向片层组成
+      file: https://github.com/wangsong004/wangsong004.github.io/releases/download/thinker-slices-v1/thinker-slices.vgf
+      file_label: 下载 VGF 文件
     - page: /project/foam-roller
       title: 泡沫轴
       description: 在 B-rep 圆柱面上设计表面晶格，再通过隐式模型的布尔运算形成中空的健身泡沫轴。
