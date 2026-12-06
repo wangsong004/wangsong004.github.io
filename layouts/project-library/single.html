@@ -32,7 +32,7 @@
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
         <h1 id="page-title">几何与制造<br>项目库<span aria-hidden="true">.</span></h1>
-        <p>从三维模型排版到数字牙科。浏览项目简介、软件截图和公开文件。</p>
+        <p>浏览几何处理与数字制造项目，查看软件截图并下载项目文件。</p>
         <a class="button button-primary" href="#catalog">浏览项目</a>
       </div>
       {{ range where $entries "page" .Params.featured }}
@@ -79,7 +79,7 @@
           {{ $entry := . }}
           {{ with site.GetPage .page }}
             {{ $project := . }}
-            <article class="card" data-category="{{ $entry.category }}" data-keywords="{{ $entry.title }} {{ $entry.description }} {{ $entry.category }} {{ delimit $entry.tags " " }} {{ .Title }} {{ .Summary | plainify }}">
+            <article class="card" data-category="{{ $entry.category }}" data-keywords="{{ $entry.title }} {{ $entry.description }} {{ $entry.category }} {{ delimit $entry.tags " " }} {{ with $entry.keywords }}{{ delimit . " " }} {{ end }}{{ .Title }} {{ .Summary | plainify }}">
               {{ with .Resources.GetMatch "featured*" }}
                 {{ $cover := .Fit "740x430 webp" }}
                 <a class="card-media" href="{{ .RelPermalink }}" aria-label="打开{{ $entry.title }}的原始截图">
