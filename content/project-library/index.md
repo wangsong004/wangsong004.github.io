@@ -6,6 +6,16 @@ summary: 浏览项目简介、软件截图与公开资料。
 params:
   featured: /project/utah-teapot
   entries:
+    - page: /project/wireframe-bull
+      title: 牛的线框艺术
+      description: 用交织的线条勾勒牛角、躯干和四肢，展示 F-rep 隐式建模的镂空效果。
+      category: 隐式建模
+      author: wangsong004
+      issue: 5
+      tags: [frep from curve, 从曲面构造frep]
+      image_alt: 一头低头的线框牛，交织的线条勾勒出牛角、躯干和四肢
+      file: https://github.com/wangsong004/wangsong004.github.io/releases/download/wireframe-bull-v1/wireframe-bull.vgf
+      file_label: 下载 VGF 文件
     - page: /project/art-bench
       title: 艺术椅子
       description: 以连续曲面的座椅为造型基础，通过笛卡尔场映射与切片呈现片层结构，保留椅背、座面与底部的流线轮廓。
