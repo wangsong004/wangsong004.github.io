@@ -6,6 +6,16 @@ summary: 浏览项目简介、软件截图与公开资料。
 params:
   featured: /project/utah-teapot
   entries:
+    - page: /project/hammered-cup
+      title: 锤纹杯
+      description: 在杯体的三角网格中采样点，再通过 FREP 布尔减在杯壁构造浅凹纹理，呈现锤击金属的表面效果。
+      category: 隐式建模
+      author: wangsong004
+      issue: 6
+      tags: [在三角网格中采样点, FREP布尔减]
+      image_alt: 深色台面上的金属质感锤纹杯，外壁布满细密凹纹
+      file: https://github.com/wangsong004/wangsong004.github.io/releases/download/hammered-cup-v1/hammered-cup.vgf
+      file_label: 下载 VGF 文件
     - page: /project/wireframe-bull
       title: 牛的线框艺术
       description: 用交织的线条勾勒牛角、躯干和四肢，展示 F-rep 隐式建模的镂空效果。
