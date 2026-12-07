@@ -6,6 +6,16 @@ summary: 浏览项目简介、软件截图与公开资料。
 params:
   featured: /project/utah-teapot
   entries:
+    - page: /project/spoon
+      title: 一个勺子
+      description: 在勺面的三角网格中采样点，展示原始勺面与多孔勺面的对比。
+      category: 隐式建模
+      author: wangsong004
+      issue: 9
+      tags: [在三角网格中采样点]
+      image_alt: 左侧为原始勺子模型，右侧为勺面带有密集小孔的模型
+      file: 一个勺子.vgf
+      file_label: 下载 VGF 文件
     - page: /project/spiral-centrifugal-impeller
       title: CATIA 教程复现 · 螺旋离心叶轮
       description: 复现 CATIA 教程中的螺旋离心叶轮，展示隐式方程与 MCP 在叶轮建模中的应用。
