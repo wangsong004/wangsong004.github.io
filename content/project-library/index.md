@@ -6,6 +6,16 @@ summary: 浏览项目简介、软件截图与公开资料。
 params:
   featured: /project/utah-teapot
   entries:
+    - page: /project/cookie
+      title: 小饼干
+      description: 以圆形压纹饼干与方格华夫饼为例，展示从图像网格转换为三角网格，以及三角网格的 UV 展开。
+      category: 几何处理
+      author: wangsong004
+      issue: 10
+      tags: [图像网格至三角网格, 三角网格展UV]
+      image_alt: 左侧为带压纹的圆形饼干，右侧为带方格纹的方形华夫饼
+      file: 小饼干.vgf
+      file_label: 下载 VGF 文件
     - page: /project/spoon
       title: 一个勺子
       description: 在勺面的三角网格中采样点，展示原始勺面与多孔勺面的对比。
