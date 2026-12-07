@@ -6,6 +6,16 @@ summary: 浏览项目简介、软件截图与公开资料。
 params:
   featured: /project/utah-teapot
   entries:
+    - page: /project/lattice-basketball
+      title: 晶格篮球
+      description: 将篮球表面的三角网格展开到 UV 空间，在 UV 网格上布置规则点，构造保留篮球接缝轮廓的维诺多孔结构。
+      category: 隐式建模
+      author: wangsong004
+      issue: 11
+      tags: [UV网格上的规则点, 维诺面多孔结构, 三角网格展UV]
+      image_alt: 橙色篮球的球壳由细密的多孔晶格构成，表面保留了弧形接缝
+      file: 篮球1.vgf
+      file_label: 下载 VGF 文件
     - page: /project/cookie
       title: 小饼干
       description: 以圆形压纹饼干与方格华夫饼为例，展示从图像网格转换为三角网格，以及三角网格的 UV 展开。
