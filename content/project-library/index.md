@@ -6,6 +6,16 @@ summary: 浏览项目简介、软件截图与公开资料。
 params:
   featured: /project/utah-teapot
   entries:
+    - page: /project/dragonfly-lattice
+      title: 蜻蜓多孔结构
+      description: 在蜻蜓翅面上对比三角网格、蜂窝和维诺多孔结构，并探索 UV 网格上的规则点布局。
+      category: 隐式建模
+      author: wangsong004
+      issue: 7
+      tags: [三角网格多孔结构, 蜂窝多孔结构, 维诺多孔结构, UV网格上的规则点]
+      image_alt: 六张蜻蜓俯视图，展示原始翅面和不同的多孔纹样
+      file: https://github.com/wangsong004/wangsong004.github.io/releases/download/dragonfly-lattice-v1/dragonfly-lattice.vgf
+      file_label: 下载 VGF 文件
     - page: /project/hammered-cup
       title: 锤纹杯
       description: 在杯体的三角网格中采样点，再通过 FREP 布尔减在杯壁构造浅凹纹理，呈现锤击金属的表面效果。
