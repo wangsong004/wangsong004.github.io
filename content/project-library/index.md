@@ -6,6 +6,16 @@ summary: 浏览项目简介、软件截图与公开资料。
 params:
   featured: /project/utah-teapot
   entries:
+    - page: /project/spiral-centrifugal-impeller
+      title: CATIA 教程复现 · 螺旋离心叶轮
+      description: 复现 CATIA 教程中的螺旋离心叶轮，展示隐式方程与 MCP 在叶轮建模中的应用。
+      category: 隐式建模
+      author: wangsong004
+      issue: 8
+      tags: [隐式方程, MCP, 螺旋离心叶轮]
+      image_alt: 带弯曲叶片、轮盘和带键槽中心孔的螺旋离心叶轮渲染图
+      file: spiral-centrifugal-impeller.vgf
+      file_label: 下载 VGF 文件
     - page: /project/dragonfly-lattice
       title: 蜻蜓多孔结构
       description: 在蜻蜓翅面上对比三角网格、蜂窝和维诺多孔结构，并探索 UV 网格上的规则点布局。
