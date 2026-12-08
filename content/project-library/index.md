@@ -6,6 +6,16 @@ summary: 浏览项目简介、软件截图与公开资料。
 params:
   featured: /project/utah-teapot
   entries:
+    - page: /project/lattice-vase
+      title: 花瓶晶格
+      description: 以细颈花瓶为例，展示正三角波在瓶身镂空结构中的应用。
+      category: 隐式建模
+      author: wangsong004
+      issue: 13
+      tags: [正三角波]
+      image_alt: 灰色细颈花瓶的瓶身带有多圈错落分布的镂空开口
+      file: 花瓶2.vgf
+      file_label: 下载 VGF 文件
     - page: /project/durian-elephant
       title: 榴莲小象
       description: 在小象模型表面构造类似榴莲外壳的尖刺纹理，保留大耳朵和长鼻子的轮廓。
