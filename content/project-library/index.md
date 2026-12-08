@@ -6,6 +6,16 @@ summary: 浏览项目简介、软件截图与公开资料。
 params:
   featured: /project/utah-teapot
   entries:
+    - page: /project/lattice-headphones
+      title: 晶格耳机
+      description: 以头戴式耳机为例，展示三角网格采样、维诺面多孔结构，以及 BREP 面空间划分在多孔建模中的应用。
+      category: 隐式建模
+      author: wangsong004
+      issue: 14
+      tags: [在三角网格中采样点, 维诺面多孔结构, BREP面空间划分, 空间划分多孔结构]
+      image_alt: 金色头戴式耳机，头梁和耳罩外壳带有多孔纹样
+      file: https://github.com/wangsong004/wangsong004.github.io/releases/tag/lattice-headphones-v1
+      file_label: 下载两份 VGF 文件
     - page: /project/lattice-vase
       title: 花瓶晶格
       description: 以细颈花瓶为例，展示正三角波在瓶身镂空结构中的应用。
