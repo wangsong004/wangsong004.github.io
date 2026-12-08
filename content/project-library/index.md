@@ -6,6 +6,16 @@ summary: 浏览项目简介、软件截图与公开资料。
 params:
   featured: /project/utah-teapot
   entries:
+    - page: /project/durian-elephant
+      title: 榴莲小象
+      description: 在小象模型表面构造类似榴莲外壳的尖刺纹理，保留大耳朵和长鼻子的轮廓。
+      category: 隐式建模
+      author: wangsong004
+      issue: 12
+      tags: [榴莲化]
+      image_alt: 小象模型的耳朵、象鼻和身体表面布满类似榴莲外壳的尖刺
+      file: 榴莲小象.vgf
+      file_label: 下载 VGF 文件
     - page: /project/lattice-basketball
       title: 晶格篮球
       description: 将篮球表面的三角网格展开到 UV 空间，在 UV 网格上布置规则点，构造保留篮球接缝轮廓的维诺多孔结构。
